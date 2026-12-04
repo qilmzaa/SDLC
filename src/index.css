@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+/* Dark mode berbasis class (.dark pada <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Warna utama: indigo/violet, aksen: cyan */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-accent-400: #22d3ee;
+  --color-accent-500: #06b6d4;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* kompensasi navbar sticky */
+}
+
+body {
+  @apply bg-white font-sans text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-200;
+}
+
+/* Fokus keyboard terlihat jelas (a11y) */
+:focus-visible {
+  outline: 3px solid var(--color-accent-500);
+  outline-offset: 2px;
+}
+
+/* Hormati preferensi pengurangan gerak */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============ Print stylesheet: hanya tabel jawaban yang dicetak ============ */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+  }
+
+  /* Hanya section tabel jawaban yang dicetak; sisanya disembunyikan total
+     agar tidak ada halaman kosong sebelum tabel */
+  header,
+  footer,
+  #top,
+  #studi-kasus,
+  #tahapan,
+  #model,
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  #tabel {
+    position: static;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Batalkan animasi framer-motion (inline style) agar konten selalu tercetak */
+  #tabel * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Kartu versi mobile tidak ikut tercetak; tabel selalu tampil */
+  #tabel ul {
+    display: none !important;
+  }
+
+  #tabel > div {
+    display: block !important;
+  }
+
+  #tabel table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    box-shadow: none !important;
+  }
+
+  #tabel th,
+  #tabel td {
+    border: 1px solid #444 !important;
+    padding: 8px 10px !important;
+    color: #000 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #tabel thead th {
+    background: #eef2ff !important;
+    font-weight: 700;
+  }
+
+  #tabel tbody tr:nth-child(even) td {
+    background: #f8fafc !important;
+  }
+}
